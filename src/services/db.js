@@ -1,6 +1,6 @@
 // Centralised local data service (localStorage). Replace this module with a Supabase adapter later.
 import {useSyncExternalStore} from 'react';
-const KEY='jk_demo_db_v2';
+const KEY='jk_demo_db_v3';
 const pad=n=>String(n).padStart(2,'0');
 export const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 export const today=()=>iso(new Date());
@@ -19,19 +19,51 @@ export const DEFAULT_HALL_IMAGES = {
 };
 
 function seed(){
+  const hallImages = [
+    '/images/halls/burhani.jpg',
+    '/images/halls/tayyebi.jpg',
+    '/images/halls/mohammedi.jpg',
+    '/images/halls/hakimi.jpg',
+    '/images/halls/tayyebi_2nd_floor.jpg',
+  ];
   const halls=[
-    ['Burhani Hall',500,18000,'Our grandest hall featuring double-height ceilings, crystal chandeliers, and opulent Dawoodi Bohra community banquet seating.'],
-    ['Tayyebi Hall',350,15000,'Elegant mid-size hall with a spacious dining area, ambient lighting, and dedicated stage acoustics.'],
-    ['Mohammedi Hall',300,12000,'Comfortable hall suited to family celebrations, festive nikah gatherings, and receptions.'],
-    ['Hakimi Hall',200,10000,'Warm, intimate boutique hall for solemn nikah ceremonies, engagements, and private community dinners.'],
-    ['Tayyebi 2nd Floor',150,8000,'Compact upper-floor hall for family majlis, milad dinners, and smaller celebrations.']
+    ['Taiyebi Jamaat Khana (Saifee Nagar)',175,18000,'Saifee Nagar • Full Mawaid (175 Thaal capacity). Also available in Ground Floor (110 Thaal), First Floor Both Wings (70 Thaal), and One Wing (30 Thaal) partial configurations.'],
+    ['Mohammadi Jamaat Khana (Saifee Nagar)',200,19000,'Saifee Nagar • Full Mawaid (200 Thaal capacity). Partial options available for Ground Floor (110 / 40 Thaal) and First Floor (110 / 40 Thaal).'],
+    ['Burhani Hall (Saifee Nagar)',30,8000,'Saifee Nagar • Full Mawaid (30 Thaal capacity). Ideal for intimate family gatherings and milad dinners.'],
+    ['Hakimi Hall (Saifee Nagar)',7,5000,'Saifee Nagar • Full Mawaid (7 Thaal capacity). Compact venue for small private ceremonies.'],
+    ['Vajihi Mohallah Markaz',120,14000,'Vajihi Mohallah • Full Mawaid (120 Thaal capacity). Partial (80 Thaal) and Tutak (30 Thaal) configurations also available.'],
+    ['Evan E Burhani (Noorani Nagar)',230,22000,'Noorani Nagar • Full Mawaid (230 Thaal capacity). Grandest capacity venue in Indore for large community weddings and events.'],
+    ['Saifee Hall (Noorani Nagar)',35,8500,'Noorani Nagar • Full Mawaid (35 Thaal capacity). Well-suited for family celebrations and receptions.'],
+    ['Hakimi Hall Private (Noorani Nagar)',20,6500,'Noorani Nagar • Full Mawaid (20 Thaal capacity). Private hall for solemn nikah and family dinners.'],
+    ['Jamali Mawaid (Mhow Camp)',60,10000,'Mhow Camp • Full Mawaid (60 Thaal capacity). Spacious dining and community event hall.'],
+    ['Fakhri Mawaid (Mhow Camp)',50,9500,'Mhow Camp • Full Mawaid (50 Thaal capacity). Comfortable hall for community gatherings.'],
+    ['Hasanji Nagar Mawaid',150,16000,'Hasanji Nagar • Full Mawaid (150 Thaal capacity). Partial thaal-range options available on Upper and Lower sides.'],
+    ['Burhani Mohallah Markaz (Paradise)',90,12000,'Burhani Mohallah Paradise • Full Mawaid (90 Thaal capacity). Partial configuration (45 Thaal) also available.'],
+    ['Burhani Mohallah Mawaid (Siyaganj)',50,9500,'Burhani Mohallah (Siyaganj) • Full Mawaid (50 Thaal capacity).'],
+    ['Evan-E-Mufaddal (Badri Baugh)',145,16000,'Husaini Mohallah (Badri Baugh) • Full Mawaid (145 Thaal capacity). Partial Option 1 (75 Thaal) and Option 2 (30 Thaal) available.'],
+    ['Haidery Colony Mawaid • Ground Floor',35,8500,'Haidery Colony • Full configuration (35 Thaal capacity).'],
+    ['Haidery Colony Mawaid • Ground Floor Shed',50,9500,'Haidery Colony • Full configuration (50 Thaal capacity).'],
+    ['Haidery Colony Mawaid • First Floor',35,8500,'Haidery Colony • Full configuration (35 Thaal capacity).'],
+    ['Hakimi Bagh Jamaat Khana',40,9000,'Hakimi Baugh • Full Mawaid (40 Thaal capacity). Partial configuration (20 Thaal) also available.'],
+    ['Al Aqmar Mohallah Markaz',110,13500,'Al Aqmar Mohallah • Full Mawaid (110 Thaal capacity).'],
+    ['Hakimi Vihar Markaz',60,10000,'Al Aqmar Mohallah • Full Mawaid (60 Thaal capacity).'],
+    ['Saifee Mawaid (Masakin E Saifiyah)',110,13500,'Masakin E Saifiyah • Full Mawaid (110 Thaal capacity). Partial Hall 1 (55 Thaal) and Hall 2 (55 Thaal) available.'],
+    ['Najmi Mawaid (Masakin E Saifiyah)',35,8500,'Masakin E Saifiyah • Full Mawaid (35 Thaal capacity).'],
+    ['Husami Mawaid (Masakin E Saifiyah)',35,8500,'Masakin E Saifiyah • Full Mawaid (35 Thaal capacity).'],
+    ['Jamali Mawaid (Masakin E Saifiyah)',25,7500,'Masakin E Saifiyah • Full Mawaid (25 Thaal capacity).'],
+    ['Ewaan Mufaddal (Betma)',20,6500,'Betma • Full Mawaid (20 Thaal capacity).'],
+    ['Ammar Nagar Mawaid',140,15500,'Ammar Nagar • Full Mawaid (140 Thaal capacity). Partial Ground Floor (80 Thaal) and First Floor (60 Thaal) available.'],
+    ['Badri Mohallah Mawaid (Chawni)',50,9500,'Badri Mohallah (Chawni) • Full Mawaid (50 Thaal capacity). Partial Ground Floor (20 Thaal) and First Floor (30 Thaal) available.'],
+    ['RAU Mawaid',50,9500,'RAU • Full Mawaid (50 Thaal capacity). Partial thaal-range options available.'],
+    ['Jasmine Park Mawaid',65,10500,'Jasmine Park • Full Mawaid (65 Thaal capacity). Partial Ground Floor options (30 / 35 Thaal) available.'],
+    ['Mufaddal Nagar Mawaid (Gandhi Nagar)',50,9500,'Mufaddal Nagar – Gandhi Nagar • Full Mawaid (50 Thaal capacity).']
   ].map((h,i)=>({
     id:'h'+(i+1),
     name:h[0],
-    capacity:h[1],
+    capacity:h[1]*8,
     description:h[3],
     enabled:true,
-    image: DEFAULT_HALL_IMAGES['h'+(i+1)] || '/images/halls/burhani.jpg',
+    image: DEFAULT_HALL_IMAGES['h'+(i+1)] || hallImages[i % hallImages.length],
     amenities:['Central Air Conditioning','Spacious Thaali Dining Hall','Crystal Chandeliers & Lighting','Integrated High-Fidelity Audio','Bridal & Family Suite','Dedicated Valet & Parking'],
     prices:{morning:h[2],afternoon:h[2]+1000,evening:h[2]+2000}
   }));

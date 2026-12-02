@@ -545,13 +545,20 @@ function Shell() {
             <div className="md:col-span-2">
               <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-zinc-900">Venues</h4>
               <ul className="space-y-3.5 font-medium text-sm text-zinc-500">
-                {s.halls.map(h => (
+                {s.halls.slice(0, 5).map(h => (
                   <li key={h.id}>
                     <Link to={`/hall/${h.id}`} className="hover:text-emerald-800 hover:translate-x-1 inline-block transition-transform">
                       {h.name}
                     </Link>
                   </li>
                 ))}
+                {s.halls.length > 5 && (
+                  <li>
+                    <Link to="/" className="text-emerald-800 font-semibold hover:underline inline-block">
+                      View all {s.halls.length} venues →
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
 
@@ -661,9 +668,14 @@ function Login() {
           </button>
         </form>
 
-        <div className="mt-8 p-4 bg-amber-50/70 border border-amber-200/60 rounded-2xl text-xs text-amber-900 leading-relaxed">
-          <div className="font-bold flex items-center gap-1.5 mb-1 text-amber-800">
-            <Sparkles size={14} /> DEMO ITS CREDENTIALS:
+        <div 
+          onClick={() => { setIts('40010001'); setPw('member123'); setE(''); }}
+          title="Click to auto-fill demo credentials"
+          className="mt-8 p-4 bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200/60 rounded-2xl text-xs text-amber-900 leading-relaxed cursor-pointer transition-colors"
+        >
+          <div className="font-bold flex items-center justify-between mb-1 text-amber-800">
+            <span className="flex items-center gap-1.5"><Sparkles size={14} /> DEMO ITS CREDENTIALS:</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700/80">Click to fill</span>
           </div>
           ITS: <code className="bg-amber-100/80 px-1.5 py-0.5 rounded font-mono font-bold">40010001</code> to <code className="bg-amber-100/80 px-1.5 py-0.5 rounded font-mono font-bold">40010004</code><br/>
           Password: <code className="bg-amber-100/80 px-1.5 py-0.5 rounded font-mono font-bold">member123</code>
@@ -1810,7 +1822,7 @@ function useNow() {
   return t;
 }
 
-const RZP_TEST_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_TrKDuL0fKgUqom';
+const RZP_TEST_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_U7I3kUDkUaEzAO';
 
 // Ensure Razorpay SDK is loaded
 function loadRazorpayScript() {
